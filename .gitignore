@@ -1,2 +1,4 @@
 preview-*.png
 dns-current.txt
+__pycache__/
+*.pyc
