@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Luther D. Cline</title>
+    <link>https://lutherdcline.com/articles/</link>
+    <description>Notes on running a small team of AI assistants, from the work behind Keelhouse.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 15 Dec 2026 00:15:00 -0600</lastBuildDate>
+    <item>
+      <title>I run a team of about 18 AI bots. Here&#x27;s how I keep each one in its lane.</title>
+      <link>https://lutherdcline.com/articles/keep-each-bot-in-its-lane/</link>
+      <guid isPermaLink="true">https://lutherdcline.com/articles/keep-each-bot-in-its-lane/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:15:00 -0600</pubDate>
+      <description>When I tell people I run a team of about 18 AI bots, they picture chaos. Eighteen chatbots, all talking at once, all with opinions, all poking around my accounts.</description>
+    </item>
+  </channel>
+</rss>

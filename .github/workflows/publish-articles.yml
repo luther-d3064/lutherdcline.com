@@ -1,0 +1,90 @@
+# Publish Keelhouse articles after their America/Chicago date.
+#
+# GitHub Pages for this repo is a legacy branch build from main. A push made
+# with the Actions GITHUB_TOKEN does not start that build, so this job commits
+# the due article and then requests a Pages build explicitly.
+#
+# Both crons are pinned to Central Standard Time. Every article date is before
+# daylight saving time starts on March 14, 2027.
+#   15 6 * * *   06:15 UTC = 00:15 America/Chicago
+#   15 14 * * *  14:15 UTC = 08:15 America/Chicago (same-day backup)
+#
+# The midnight run is the one that publishes. The morning run publishes only
+# if the midnight run was delayed or dropped. After the last article (Jan 19,
+# 2027) both runs find nothing due and do not commit or rebuild.
+#
+# A manual run is a probe: it prints the plan, checks that this token can push
+# to main, and requests one rebuild of whatever is already on main. It does
+# not publish a future article.
+
+name: Publish scheduled articles
+
+on:
+  schedule:
+    - cron: "15 6 * * *"
+    - cron: "15 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-scheduled-articles
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Publish articles whose Chicago date has arrived
+        if: github.event_name == 'schedule'
+        run: python3 _scheduled/publish_scheduled_articles.py
+
+      - name: Commit due articles
+        id: commit
+        if: github.event_name == 'schedule'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- articles sitemap.xml feed.xml
+          # Staged article files are expected. Anything still unstaged or untracked is not.
+          leftover="$(git status --porcelain | awk 'substr($0, 2, 1) != " " || substr($0, 1, 1) == "?" { print }')"
+          if [[ -n "$leftover" ]]; then
+            echo "Publisher changed something outside the article files:"
+            echo "$leftover"
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No article is due."
+          else
+            git commit -m "Publish Keelhouse articles that are due"
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Request a GitHub Pages rebuild
+        if: github.event_name == 'schedule' && steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/workflows/request-pages-build.sh
+
+      - name: Probe the schedule without publishing
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PUBLISH_DRY_RUN: "1"
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "Cron 15 6 * * * is 00:15 America/Chicago (CST)."
+          echo "Cron 15 14 * * * is 08:15 America/Chicago, the same-day backup."
+          python3 _scheduled/publish_scheduled_articles.py
+          git push --dry-run origin HEAD:main
+          bash .github/workflows/request-pages-build.sh
