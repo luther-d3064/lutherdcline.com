@@ -1,0 +1,17 @@
+name: Test article schedule
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the publish-date tests
+        run: python3 _scheduled/test_publish.py

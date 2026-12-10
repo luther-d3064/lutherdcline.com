@@ -1,0 +1,41 @@
+{
+  "articles": [
+    {
+      "slug": "keep-each-bot-in-its-lane",
+      "title": "I run a team of about 18 AI bots. Here's how I keep each one in its lane.",
+      "date": "2026-12-15",
+      "publish_on_merge": true,
+      "body": "bodies/01-keep-each-bot-in-its-lane.md"
+    },
+    {
+      "slug": "what-my-ai-sends-me-at-5-am",
+      "title": "What my AI sends me at 5 AM, and why I still make every call",
+      "date": "2026-12-22",
+      "body": "bodies/02-what-my-ai-sends-me-at-5-am.md"
+    },
+    {
+      "slug": "the-nightly-audit",
+      "title": "The nightly audit: how I check what my AI bots actually did",
+      "date": "2026-12-29",
+      "body": "bodies/03-the-nightly-audit.md"
+    },
+    {
+      "slug": "ai-accuracy-ledger",
+      "title": "My AI accuracy ledger: what changed when I made my bots cite their sources",
+      "date": "2027-01-05",
+      "body": "bodies/04-ai-accuracy-ledger.md"
+    },
+    {
+      "slug": "one-memory-for-every-ai",
+      "title": "One memory for every AI I use: how I built my Notion brain",
+      "date": "2027-01-12",
+      "body": "bodies/05-one-memory-for-every-ai.md"
+    },
+    {
+      "slug": "draft-first-no-money-out",
+      "title": "Draft first, no money out: the guardrails I run my AI setup on",
+      "date": "2027-01-19",
+      "body": "bodies/06-draft-first-no-money-out.md"
+    }
+  ]
+}
