@@ -29,7 +29,7 @@ CHICAGO = ZoneInfo("America/Chicago")
 REPO = Path(__file__).resolve().parent.parent
 SITE = "https://lutherdcline.com"
 KEELHOUSE_URL = "https://lutherdcline.com/keelhouse"
-STRIPE_URL = "https://buy.stripe.com/9B6bIUfsPeEP06MdyA63K00"
+BOOKING_URL = "https://calendar.app.google/DQtsu7BLw8Nr7i2f9"
 DETAILS_LINE = f"Details and sign-up: {KEELHOUSE_URL}"
 CTA_HEADING = "Start with the $100 Live Group Quickstart"
 GA_ID = "G-L0D5EY8HG0"
@@ -115,7 +115,7 @@ def render_block(block: str) -> str:
             "<p>Details and sign-up: "
             f'<a href="{KEELHOUSE_URL}">lutherdcline.com/keelhouse</a></p>\n'
             "<p>"
-            f'<a class="btn btn-primary" href="{STRIPE_URL}">Sign up for the $100 Quickstart</a>'
+            f'<a class="btn btn-primary" href="{BOOKING_URL}" target="_blank" rel="noopener">Book a free call</a>'
             "</p>"
         )
     lines = block.split("\n")
@@ -207,9 +207,7 @@ def page_shell(
       if (!link) return;
       var href = link.href || '';
       var eventName = '';
-      if (href.indexOf('buy.stripe.com/9B6bIUfsPeEP06MdyA63K00') !== -1) {{
-        eventName = 'quickstart_checkout_click';
-      }} else if (href.indexOf('calendar.app.google/DQtsu7BLw8Nr7i2f9') !== -1) {{
+      if (href.indexOf('calendar.app.google/DQtsu7BLw8Nr7i2f9') !== -1) {{
         eventName = 'booking_click';
       }}
       if (!eventName || typeof gtag !== 'function') return;
