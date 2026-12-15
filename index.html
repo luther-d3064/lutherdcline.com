@@ -19,9 +19,7 @@
       if (!link) return;
       var href = link.href || '';
       var eventName = '';
-      if (href.indexOf('buy.stripe.com/9B6bIUfsPeEP06MdyA63K00') !== -1) {
-        eventName = 'quickstart_checkout_click';
-      } else if (href.indexOf('calendar.app.google/DQtsu7BLw8Nr7i2f9') !== -1) {
+      if (href.indexOf('calendar.app.google/DQtsu7BLw8Nr7i2f9') !== -1) {
         eventName = 'booking_click';
       }
       if (!eventName || typeof gtag !== 'function') return;
